@@ -4,8 +4,14 @@
 import { createClient } from '@supabase/supabase-js';
 
 const TABLE = 'puzzle_scores';
-const url = import.meta.env.VITE_SUPABASE_URL;
-const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+// Supabase と Vercel の連携（NEXT_PUBLIC_〜）で入った値を優先し、
+// なければ手で入れた値（VITE_〜）を使う
+const env = import.meta.env;
+const url = env.NEXT_PUBLIC_SUPABASE_URL || env.VITE_SUPABASE_URL;
+const key =
+  env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+  env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+  env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
 export const supabase = url && key ? createClient(url, key) : null;
 export const isOnline = Boolean(supabase);
