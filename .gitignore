@@ -1,0 +1,7 @@
+node_modules
+dist
+.claude
+# Supabaseのキーを入れるファイル。GitHubに上げない
+.env
+.env.local
+.env.*.local

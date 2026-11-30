@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>つなげてポン</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="app">
+    <!-- タイトル画面 -->
+    <section id="screen-title" class="screen active">
+      <p class="eyebrow">60秒つなげるパズル</p>
+      <h1>つなげてポン</h1>
+      <ul class="rules">
+        <li>同じ色・同じ形のタイルを、<b>なぞってつなげる</b>（ななめもOK）</li>
+        <li><b>3つ以上</b>つないで指をはなすと消える</li>
+        <li>長くつなぐほど高得点：3個 <b>30</b> ／ 5個 <b>100</b> ／ 8個 <b>280</b></li>
+        <li>6個以上で <b>+2秒</b>、9個以上で <b>+5秒</b></li>
+        <li>なぞった道をもどると、つなぎを取り消せる</li>
+      </ul>
+      <label class="name-label" for="name">なまえ（12文字まで）</label>
+      <input id="name" maxlength="12" placeholder="例：もみじ" autocomplete="off" />
+      <button id="btn-start" class="btn primary">スタート</button>
+      <div class="ranking-box">
+        <h2>ランキング TOP10</h2>
+        <p class="mode" id="mode-label"></p>
+        <ol id="ranking-title" class="ranking"></ol>
+      </div>
+    </section>
+
+    <!-- プレイ画面 -->
+    <section id="screen-play" class="screen">
+      <div class="hud">
+        <div><span class="hud-l">スコア</span><span id="hud-score" class="hud-v">0</span></div>
+        <div><span class="hud-l">つないだ数</span><span id="hud-chain" class="hud-v">0</span></div>
+        <div><span class="hud-l">のこり</span><span id="hud-time" class="hud-v">60</span></div>
+      </div>
+      <div class="timebar"><div id="timebar-fill"></div></div>
+      <div id="board-wrap">
+        <div id="board"></div>
+        <svg id="path-layer" aria-hidden="true"><polyline id="path-line" /></svg>
+        <div id="fx"></div>
+      </div>
+      <p class="hint" id="hint">同じタイルを3つ以上なぞってね</p>
+    </section>
+
+    <!-- 結果画面 -->
+    <section id="screen-result" class="screen">
+      <p class="eyebrow">結果</p>
+      <p id="result-name" class="result-name"></p>
+      <p id="result-score" class="result-score">0</p>
+      <p id="result-detail" class="result-detail"></p>
+      <p id="save-status" class="save-status"></p>
+      <div class="ranking-box">
+        <h2>ランキング TOP10</h2>
+        <ol id="ranking-result" class="ranking"></ol>
+      </div>
+      <div class="btn-row">
+        <button id="btn-retry" class="btn primary">もう一度</button>
+        <button id="btn-home" class="btn">タイトルへ</button>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
